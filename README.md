@@ -169,6 +169,16 @@ The Lambda runs as IAM role `LiveEarth`, which can only write `projects/live-ear
 aws lambda invoke --function-name LiveEarth --cli-read-timeout 660 out.json --profile personal
 ```
 
+The workflow reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+
+## Run your own copy
+
+Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting, the deploy workflow and the Lambda. There's no API. The Lambda writes the data files next to the page instead. Specific to this project:
+
+- Function `LiveEarth`: Node.js 24 on x86_64. Its execution role needs `AWSLambdaBasicExecutionRole` and `s3:PutObject` on `<bucket>/projects/live-earth/data/*`. Mine has reserved concurrency 1, so two runs never download from CelesTrak at once. The deploy workflow sets `BUCKET` and `KEY` in its "Update Lambda settings" step.
+- EventBridge rule `LiveEarthRefresh`, `cron(30 2 * * ? *)` in UTC, with no input.
+- The deploy role also needs `lambda:InvokeFunction`, since the workflow runs the Lambda when `data/` is missing.
+
 ## Credits
 
 - Earth textures are from the [three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets).
