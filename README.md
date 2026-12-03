@@ -4,7 +4,7 @@
 
 A 3D globe showing every active satellite where it is right now, then the rest of the solar system out to the edge of the Sun's bubble. Built with [React](https://react.dev/), [three.js](https://threejs.org/), [satellite.js](https://github.com/shashwatak/satellite-js) and [Astronomy Engine](https://github.com/cosinekitty/astronomy).
 
-Live at [andrewmacheret.com/projects/live-earth](https://andrewmacheret.com/projects/live-earth/).
+Live at [andrewmacheret.com/projects/live-earth](https://andrewmacheret.com/projects/live-earth).
 
 ![The Earth with yesterday's clouds, the northern lights and thousands of satellites, with the ISS selected](docs/earth.jpg)
 

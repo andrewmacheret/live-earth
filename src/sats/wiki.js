@@ -11,7 +11,7 @@ export async function downloadWikiTitles({ timeoutMs = 60_000 } = {}) {
     headers: {
       Accept: 'application/sparql-results+json',
       // Wikimedia asks every client to say who it is
-      'User-Agent': 'live-earth/1.0 (https://andrewmacheret.com/projects/live-earth/)'
+      'User-Agent': 'live-earth/1.0 (https://andrewmacheret.com/projects/live-earth)'
     },
     signal: AbortSignal.timeout(timeoutMs)
   });
