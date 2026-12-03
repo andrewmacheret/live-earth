@@ -75,6 +75,12 @@ jobs:
             --zip-file fileb://lambda.zip \
             --output text --query LastUpdateStatus
           aws lambda wait function-updated --function-name "$FUNCTION_NAME"
+      # The page is served at /projects/live-earth without a trailing slash, so relative URLs
+      # need a base to stay in this folder. Added here rather than in the HTML so local dev still works.
+      - name: Add base URL
+        run: |
+          sed -i '0,/<head>/s||<head>\n<base href="/projects/live-earth/">|' dist/index.html
+          grep -L '<base href="/projects/live-earth/">' dist/index.html | (! grep .)
       # data/ is written by the Lambda, so this sync leaves it alone.
       # Files in assets/ have a content hash in their name, so they can be cached forever.
       # preview.jpg keeps its name when it changes, so it only gets a short cache.
@@ -104,7 +110,7 @@ jobs:
           fi
       - name: Smoke test
         run: |
-          curl -sSf "$SITE_URL/" | grep -q '<title>Live Earth</title>'
+          curl -sSfL "$SITE_URL/" | grep -q '<title>Live Earth</title>'
           curl -sSf "$SITE_URL/data/satellites.json" | jq -e '(.count // (.satellites | length)) > 1000'
           curl -sSf "$SITE_URL/data/small-bodies.json" | jq -e '.count > 1000'
           curl -sSf "$SITE_URL/data/spacecraft.json" | jq -e '.count >= 5'
