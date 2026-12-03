@@ -58,7 +58,7 @@ export async function downloadGroup(group, { timeoutMs = 5 * 60 * 1000, log = co
   try {
     response = await fetch(`${GP_URL}?GROUP=${encodeURIComponent(group)}&FORMAT=csv`, {
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'User-Agent': 'live-earth (https://andrewmacheret.com/projects/live-earth/)' }
+      headers: { 'User-Agent': 'live-earth (https://andrewmacheret.com/projects/live-earth)' }
     });
     const decoder = new TextDecoder();
     let loggedAt = Date.now();
