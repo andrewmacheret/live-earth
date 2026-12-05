@@ -6,7 +6,19 @@ const QUERY = `SELECT ?norad ?title WHERE {
 }`;
 
 // Returns { [noradId]: articleTitle }. Wikidata writes some ids with leading zeros, like "00005".
-export async function downloadWikiTitles({ timeoutMs = 60_000 } = {}) {
+// It sometimes answers 429 or times out for a moment, so it gets a few tries.
+export async function downloadWikiTitles({ timeoutMs = 60_000, tries = 3, waitMs = 30_000, fetch = globalThis.fetch } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await downloadOnce({ timeoutMs, fetch });
+    } catch (err) {
+      if (attempt >= tries) throw err;
+      await new Promise(resolve => setTimeout(resolve, waitMs));
+    }
+  }
+}
+
+async function downloadOnce({ timeoutMs, fetch }) {
   const response = await fetch(`${ENDPOINT}?query=${encodeURIComponent(QUERY)}`, {
     headers: {
       Accept: 'application/sparql-results+json',

@@ -153,7 +153,7 @@ Once a day, the Canary workflow (`.github/workflows/canary.yml`), started by [an
 
 - the page, its scripts and styles, and the textures, star catalog and worker those scripts load
 - that the Lambda rewrote the satellite, asteroid, spacecraft and moon data in the last 30 hours
-- inside those files, that every CelesTrak group and the Wikidata links were updated in the last 30 hours, that every kind of asteroid and comet came back, and that no spacecraft or moon was skipped. The Lambda keeps old data when a source fails, so a file's age alone doesn't show it.
+- inside those files, that every CelesTrak group was updated in the last 30 hours and the Wikidata links in the last 54 (so one bad night at Wikidata doesn't fail it), that every kind of asteroid and comet came back, and that no spacecraft or moon was skipped. The Lambda keeps old data when a source fails, so a file's age alone doesn't show it.
 - that NOAA's aurora forecast is less than 3 hours old
 - that NASA GIBS (clouds) and Wikipedia's summary API answer
 

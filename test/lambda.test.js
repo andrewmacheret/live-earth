@@ -4,6 +4,7 @@ import { createHandler } from '../lambda/handler.js';
 import { categoryFor, fromCompact } from '../src/sats/catalog.js';
 import { GROUPS, NotUpdated } from '../src/sats/celestrak.js';
 import { refreshCatalog } from '../src/sats/refresh.js';
+import { downloadWikiTitles } from '../src/sats/wiki.js';
 
 function fakeRecords(prefix, count, firstId) {
   return Array.from({ length: count }, (_, i) => ({
@@ -192,4 +193,16 @@ test('the Lambda keeps the old file when every group fails', async () => {
   });
   await assert.rejects(handler(), /Every group failed/);
   assert.equal(saved, false);
+});
+
+test('Wikidata gets a few tries before the Lambda gives up on it', async () => {
+  const answers = [{ ok: false, status: 429 }, { ok: false, status: 503 }, {
+    ok: true,
+    json: async () => ({ results: { bindings: [{ norad: { value: '00005' }, title: { value: 'Vanguard 1' } }] } })
+  }];
+  const fetch = async () => answers.shift();
+  assert.deepEqual(await downloadWikiTitles({ waitMs: 0, fetch }), { 5: 'Vanguard 1' });
+
+  const failing = async () => ({ ok: false, status: 429 });
+  await assert.rejects(downloadWikiTitles({ tries: 2, waitMs: 0, fetch: failing }), /answered 429/);
 });

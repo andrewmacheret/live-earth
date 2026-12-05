@@ -42,8 +42,9 @@ healthcheck([
     if (data.count < 1000) throw new Error(`only ${data.count} satellites`);
     return `${data.count} satellites in ${data.groups.length} groups`;
   } },
+  // Wikidata is nice to have and sometimes flaky, so only two bad nights in a row fail
   { name: 'Wikipedia links (Wikidata)', url: '/projects/live-earth/data/satellites.json', json: (data) => {
-    if (!data.wikiFetched || hoursAgo(data.wikiFetched) > 30) throw new Error(`last updated ${data.wikiFetched || 'never'}`);
+    if (!data.wikiFetched || hoursAgo(data.wikiFetched) > 54) throw new Error(`last updated ${data.wikiFetched || 'never'}`);
     return `${Object.keys(data.wiki).length} links`;
   } },
   { name: 'Asteroids and comets (JPL Small-Body Database)', url: '/projects/live-earth/data/small-bodies.json', maxAgeHours: 30, json: (data) => {

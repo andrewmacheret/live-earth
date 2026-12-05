@@ -8,8 +8,10 @@ import { downloadMoons } from '../src/space/moons.js';
 import { downloadSpacecraft } from '../src/space/spacecraft.js';
 import { loadFromS3, saveToS3 } from './s3.js';
 
-// short browser cache, then CloudFront and browsers revalidate with the ETag
-const CACHE_CONTROL = 'public, max-age=300, stale-while-revalidate=86400';
+// short browser cache, then CloudFront and browsers revalidate with the ETag. No long
+// stale-while-revalidate: the files change once a day, so CloudFront would hand the first
+// visitor (often the daily canary) the day-before-yesterday's copy.
+const CACHE_CONTROL = 'public, max-age=300';
 
 // Asteroids and comets are nice to have, so a JPL problem only gets logged and the old file stays.
 async function refreshSmallBodies({ downloadRocks, saveRocks, log }) {
